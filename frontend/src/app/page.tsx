@@ -346,9 +346,57 @@ export default function Home() {
           </div>
 
           <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7">
-            <h3 className="text-xl font-semibold">Deployment Status</h3>
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-xl font-semibold">NFT Preview</h3>
 
-            <div className="mt-6 space-y-5 text-sm">
+              <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-300">
+                Sepolia Testnet
+              </span>
+            </div>
+
+            {imagePreview ? (
+              <div className="mt-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+                <img
+                  src={imagePreview}
+                  alt={name || "NFT preview"}
+                  className="max-h-80 w-full object-contain"
+                />
+              </div>
+            ) : (
+              <div className="mt-6 flex h-48 items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-900 text-sm text-zinc-500">
+                Select an image to preview your NFT
+              </div>
+            )}
+
+            <div className="mt-6">
+              <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+                Digital Ownership Asset
+              </p>
+
+              <h4 className="mt-2 text-2xl font-semibold">
+                {name || "Untitled Asset"}
+              </h4>
+
+              {description && (
+                <p className="mt-2 text-sm leading-6 text-zinc-400">
+                  {description}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-7 grid gap-5 text-sm">
+              <div>
+                <p className="text-zinc-500">Token ID</p>
+                <p className="mt-1 font-medium">
+                  {tokenId || "Not minted yet"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-zinc-500">Network</p>
+                <p className="mt-1 font-medium">Sepolia</p>
+              </div>
+
               <div>
                 <p className="text-zinc-500">Wallet</p>
                 <p className="mt-1 break-all">
@@ -357,58 +405,45 @@ export default function Home() {
               </div>
 
               <div>
-                <p className="text-zinc-500">Network</p>
-                <p className="mt-1">{network || "—"}</p>
-              </div>
-
-              <div>
-                <p className="text-zinc-500">NFT Contract</p>
-                <p className="mt-1 break-all">{DIGITAL_ASSET_ADDRESS}</p>
-              </div>
-
-              <div>
                 <p className="text-zinc-500">Metadata URI</p>
-                <p className="mt-1 break-all">{metadataURI || "—"}</p>
+                <p className="mt-1 break-all">
+                  {metadataURI || "Not created yet"}
+                </p>
               </div>
-
-              <div>
-                <p className="text-zinc-500">Token ID</p>
-                <p className="mt-1">{tokenId || "—"}</p>
-              </div>
-
 
               <div>
                 <p className="text-zinc-500">Transaction</p>
-                <p className="mt-1 break-all">{txHash || "—"}</p>
+                <p className="mt-1 break-all">
+                  {txHash || "Not submitted yet"}
+                </p>
               </div>
-
-
-                {(metadataURI || txHash) && (
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    {metadataURI && (
-                      <a
-                        href={`https://cyan-absolute-guineafowl-752.mypinata.cloud/ipfs/${metadataURI.replace("ipfs://", "")}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
-                      >
-                        View Metadata on IPFS ↗
-                      </a>
-                    )}
-
-                    {txHash && (
-                      <a
-                        href={`https://sepolia.etherscan.io/tx/${txHash}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
-                      >
-                        View Transaction on Etherscan ↗
-                      </a>
-                    )}
-                  </div>
-                )}
             </div>
+
+            {(metadataURI || txHash) && (
+              <div className="mt-7 flex flex-wrap gap-3">
+                {metadataURI && (
+                  <a
+                    href={`https://cyan-absolute-guineafowl-752.mypinata.cloud/ipfs/${metadataURI.replace("ipfs://", "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:bg-zinc-800"
+                  >
+                    View Metadata on IPFS ↗
+                  </a>
+                )}
+
+                {txHash && (
+                  <a
+                    href={`https://sepolia.etherscan.io/tx/${txHash}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:bg-zinc-800"
+                  >
+                    View Transaction on Etherscan ↗
+                  </a>
+                )}
+              </div>
+            )}
 
             {status && (
               <div className="mt-7 rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-sm">
