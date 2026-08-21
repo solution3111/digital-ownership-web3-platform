@@ -1,5 +1,15 @@
 # Digital Ownership Web3 Platform
 
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Solidity](https://img.shields.io/badge/Solidity-ERC--721-363636?logo=solidity)](https://soliditylang.org/)
+[![Hardhat](https://img.shields.io/badge/Hardhat-Ethereum-yellow)](https://hardhat.org/)
+[![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-627EEA?logo=ethereum)](https://ethereum.org/)
+[![IPFS](https://img.shields.io/badge/Storage-IPFS-65C2CB?logo=ipfs)](https://ipfs.tech/)
+[![Pinata](https://img.shields.io/badge/IPFS-Pinata-F4C430)](https://www.pinata.cloud/)
+[![Render](https://img.shields.io/badge/Deployed_on-Render-46E3B7)](https://render.com/)
+
+
 A full-stack Web3 application for creating, storing, previewing, and minting digital assets as ERC-721 NFTs on Ethereum Sepolia.
 
 The project demonstrates an end-to-end Web3 architecture using **Next.js**, **TypeScript**, **Solidity**, **Hardhat**, **ethers.js**, **MetaMask**, **Pinata/IPFS**, and **Render**.
