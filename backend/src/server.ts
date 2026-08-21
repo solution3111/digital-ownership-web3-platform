@@ -54,13 +54,11 @@ app.post("/api/metadata", async (req, res) => {
 
     if (
       typeof name !== "string" ||
-      !name.trim() ||
-      typeof image !== "string" ||
-      !image.trim()
+      !name.trim()
     ) {
       return res.status(400).json({
         ok: false,
-        error: "name and image are required"
+        error: "name is required"
       });
     }
 
@@ -70,7 +68,7 @@ app.post("/api/metadata", async (req, res) => {
         typeof description === "string"
           ? description.trim()
           : "",
-      image: image.trim(),
+      ...(typeof image === "string" && image.trim() ? { image: image.trim() } : {}),
       attributes:
         Array.isArray(attributes)
           ? attributes
