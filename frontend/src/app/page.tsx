@@ -261,10 +261,38 @@ export default function Home() {
                 <p className="mt-1">{tokenId || "—"}</p>
               </div>
 
+
               <div>
                 <p className="text-zinc-500">Transaction</p>
                 <p className="mt-1 break-all">{txHash || "—"}</p>
               </div>
+
+
+                {(metadataURI || txHash) && (
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {metadataURI && (
+                      <a
+                        href={`https://cyan-absolute-guineafowl-752.mypinata.cloud/ipfs/${metadataURI.replace("ipfs://", "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
+                      >
+                        View Metadata on IPFS ↗
+                      </a>
+                    )}
+
+                    {txHash && (
+                      <a
+                        href={`https://sepolia.etherscan.io/tx/${txHash}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
+                      >
+                        View Transaction on Etherscan ↗
+                      </a>
+                    )}
+                  </div>
+                )}
             </div>
 
             {status && (
