@@ -26,11 +26,84 @@ export default function Home() {
     "Digital asset created with the Digital Ownership Web3 Platform."
   );
   const [image, setImage] = useState("");
+  const [imagePreview, setImagePreview] = useState("");
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [metadataURI, setMetadataURI] = useState("");
   const [tokenId, setTokenId] = useState("");
   const [txHash, setTxHash] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  async function handleImageUpload(file: File) {
+    if (!file.type.startsWith("image/")) {
+      setStatus("Please select a valid image file.");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setStatus("Image must be smaller than 10 MB.");
+      return;
+    }
+
+    try {
+      setUploadingImage(true);
+      setStatus("Uploading image to IPFS...");
+
+      setImagePreview(URL.createObjectURL(file));
+
+      const signedResponse = await fetch("/api/upload-url", {
+        method: "POST",
+      });
+
+      const signedData = await signedResponse.json();
+
+      if (!signedResponse.ok || !signedData?.url) {
+        throw new Error(
+          signedData?.error || "Unable to create Pinata upload URL"
+        );
+      }
+
+      const formData = new FormData();
+      formData.append("network", "public");
+      formData.append("file", file);
+
+      const uploadResponse = await fetch(signedData.url, {
+        method: "POST",
+        body: formData,
+      });
+
+      const uploadData = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(
+          uploadData?.error ||
+            uploadData?.message ||
+            "Image upload failed"
+        );
+      }
+
+      const cid = uploadData?.data?.cid || uploadData?.cid;
+
+      if (!cid) {
+        throw new Error("Pinata did not return an image CID");
+      }
+
+      const imageURI = `ipfs://${cid}`;
+
+      setImage(imageURI);
+      setStatus("Image stored on IPFS. Ready to mint.");
+    } catch (error) {
+      console.error(error);
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Unable to upload image"
+      );
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
+
 
   async function connectWallet() {
     if (!window.ethereum) {
@@ -211,7 +284,49 @@ export default function Home() {
               className="mt-2 w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 outline-none"
             />
 
-            <label className="mt-5 block text-sm text-zinc-400">
+            
+              <div className="space-y-3">
+                <label className="block text-sm text-zinc-400">
+                  NFT Image
+                </label>
+
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/gif,image/webp"
+                  disabled={uploadingImage || busy}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) {
+                      void handleImageUpload(file);
+                    }
+                  }}
+                  className="block w-full rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-zinc-100 file:px-4 file:py-2 file:font-medium file:text-zinc-950"
+                />
+
+                {uploadingImage && (
+                  <p className="text-sm text-zinc-400">
+                    Uploading image to IPFS...
+                  </p>
+                )}
+
+                {imagePreview && (
+                  <div className="overflow-hidden rounded-xl border border-zinc-800">
+                    <img
+                      src={imagePreview}
+                      alt="NFT preview"
+                      className="max-h-72 w-full object-contain"
+                    />
+                  </div>
+                )}
+
+                {image && (
+                  <p className="break-all text-xs text-zinc-500">
+                    {image}
+                  </p>
+                )}
+              </div>
+
+<label className="mt-5 block text-sm text-zinc-400">
               Image IPFS URI (optional)
             </label>
             <input
