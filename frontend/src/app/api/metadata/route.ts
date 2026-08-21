@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 
+const BACKEND_URL =
+  process.env.BACKEND_URL ||
+  "https://digital-ownership-web3-platform-par.onrender.com";
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const response = await fetch("http://127.0.0.1:3001/api/metadata", {
+    const response = await fetch(`${BACKEND_URL}/api/metadata`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -24,7 +28,7 @@ export async function POST(request: Request) {
         error:
           error instanceof Error
             ? error.message
-            : "Unable to contact IPFS backend",
+            : "Unable to contact Digital Ownership backend",
       },
       { status: 500 }
     );
